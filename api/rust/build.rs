@@ -82,6 +82,10 @@ pub fn build_protos(packages: &[Package]) -> Result<(), Box<dyn core::error::Err
 
     let mut prost_conf = prost_build::Config::new();
     prost_conf.btree_map(&["."]);
+    prost_conf.enum_attribute(
+        ".",
+        "#[derive(strum::EnumString, strum::IntoStaticStr, strum::EnumIter)]",
+    );
     prost_conf
         .out_dir(&*out_dir)
         .compile_well_known_types()
