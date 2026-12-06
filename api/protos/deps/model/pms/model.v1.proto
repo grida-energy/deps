@@ -2,17 +2,26 @@ syntax = "proto3";
 
 package deps.model.pms.v1;
 
-option java_package = "io.github.grida_energy.deps.model.pms.v1";
-
 import "google/protobuf/timestamp.proto";
+
+option java_package = "io.github.grida_energy.deps.model.pms.v1";
 
 message MinMax {
   optional double min = 1;
   optional double max = 2;
 }
+// Boundary
+enum PointBoundary {
+  // default CLOSED
+  POINT_BOUNDARY_UNSPECIFIED = 0;
+  POINT_BOUNDARY_CUT_EQ = 1;
+  POINT_BOUNDARY_CUT_GT = 2;
+  POINT_BOUNDARY_CUT_GE = 3;
+}
 message Point2D {
   double x = 1;
   double y = 2;
+  PointBoundary boundary = 5;
 }
 message LookupItemAnchor {
   optional double x = 1;
@@ -56,8 +65,12 @@ enum OutputBlendMode {
   // value == 0: output is cleared (None)
   OUTPUT_BLEND_MODE_FILTER_NONZERO_ADDITION = 7;
 }
-message ChartFn { repeated Point2D points = 1; }
-message ChainFn { repeated ChartFn charts = 1; }
+message ChartFn {
+  repeated Point2D points = 1;
+}
+message ChainFn {
+  repeated ChartFn charts = 1;
+}
 message LookupComplete {
   repeated Point2D ranges = 1;
   double win_tms = 2;
@@ -109,9 +122,15 @@ message LookupRule {
   enum St {
     ST_NA = 0;
   }
-  message Fault { bool other = 1; }
-  message Warning { bool other = 1; }
-  message Status { bool other = 1; }
+  message Fault {
+    bool other = 1;
+  }
+  message Warning {
+    bool other = 1;
+  }
+  message Status {
+    bool other = 1;
+  }
   // enum Ena {
   //   ENA_NA = 0;
   //   ENA_DISABLE = 1;
@@ -127,9 +146,13 @@ message LookupRule {
       repeated LookupItem items = 2;
       bool upsert = 3;
     }
-    message DeleteRule { string name = 1; }
+    message DeleteRule {
+      string name = 1;
+    }
     message ClearRules {}
-    message OverwriteRules { repeated LookupSequence rules = 1; }
+    message OverwriteRules {
+      repeated LookupSequence rules = 1;
+    }
 
     oneof rule {
       bool ena = 1;

@@ -545,11 +545,26 @@ pub mod model {
                     }
                 }
 
+                impl PointBoundary {
+                    #[inline]
+                    pub fn is_filled(self) -> bool {
+                        use PointBoundary::*;
+                        match self {
+                            Unspecified | CutGt => true,
+                            CutEq | CutGe => false,
+                        }
+                    }
+                    #[inline]
+                    pub fn is_hole(self) -> bool {
+                        !self.is_filled()
+                    }
+                }
                 impl From<&(f64, f64)> for Point2D {
                     fn from(value: &(f64, f64)) -> Self {
                         Point2D {
                             x: value.0,
                             y: value.1,
+                            ..Default::default()
                         }
                     }
                 }

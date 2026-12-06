@@ -185,6 +185,7 @@ fn copy_dir_all(src: &Path, dst: &Path) -> std::io::Result<()> {
             copy_dir_all(&entry.path(), &dest_path)?;
         } else {
             fs::copy(&entry.path(), &dest_path)?;
+            fs::File::open(&dest_path)?.sync_all()?;
         }
     }
     Ok(())
