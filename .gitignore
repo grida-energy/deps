@@ -5,6 +5,7 @@ build/
 .cargo
 .vscode
 .zed
+.edist
 
 docs/*.test.txt
 docs/olds
@@ -12,8 +13,6 @@ makefile.*
 protos-out/
 
 *.egg-info/
-
-buf.*yaml
 
 node_modules/
 
